@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: {
@@ -10,5 +10,7 @@ export default defineConfig({
   test: {
     environment: "node",
     env: { TZ: "UTC", LANG: "en_US.UTF-8" },
+    // Playwright specs live in e2e/ and run through `pnpm test:e2e`.
+    exclude: [...configDefaults.exclude, "e2e/**"],
   },
 });
