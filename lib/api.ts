@@ -77,6 +77,27 @@ export interface Stats {
 }
 
 /**
+ * Health of the backend indexing pipeline, returned by `GET /api/indexer`.
+ *
+ * `lag_ledgers` is how far the read model trails the chain tip. A history gap
+ * (`last_gap_from`/`last_gap_to`/`last_gap_at`) records a stretch of ledgers the
+ * indexer had to skip because the RPC no longer retained them; it stays
+ * unreconciled until `last_reconcile_at` moves past `last_gap_at`.
+ */
+export interface IndexerStatus {
+  cursor_ledger: number;
+  chain_tip: number;
+  lag_ledgers: number;
+  updated_at: string | null;
+  stale_seconds: number | null;
+  last_gap_from: number | null;
+  last_gap_to: number | null;
+  last_gap_at: string | null;
+  last_reconcile_at: string | null;
+  last_reconcile_repairs: number | null;
+}
+
+/**
  * The list endpoints (`/api/institutions`, `/api/grants`, `/api/activity`)
  * return a keyset-pagination envelope rather than a bare array. The client
  * unwraps it to `items` for callers that only need the current page.
@@ -247,4 +268,6 @@ export const api = {
   // future time; omitted, the backend evaluates against now.
   dueGrants: (asOf?: number) =>
     getList<DueTerm>(`/api/grants/due${asOf !== undefined ? `?as_of=${asOf}` : ""}`),
+  // Indexing health: lag behind the chain tip and any unreconciled history gap.
+  indexer: () => get<IndexerStatus>("/api/indexer"),
 };

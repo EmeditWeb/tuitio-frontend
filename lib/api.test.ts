@@ -396,6 +396,12 @@ describe("path and query construction", () => {
     expect(requestedPath(spy)).toBe("http://backend.test/api/institutions/GSCHOOL");
   });
 
+  it("requests the indexer health endpoint", async () => {
+    const spy = mockFetch({ lag_ledgers: 0 });
+    await expect(api.indexer()).resolves.toEqual({ lag_ledgers: 0 });
+    expect(requestedPath(spy)).toBe("http://backend.test/api/indexer");
+  });
+
   it("requests the settlement queue and unwraps its items, optionally with as_of", async () => {
     let spy = mockFetch({ items: [{ grant_id: 3 }], as_of: 1_700_000_000 });
     await expect(api.dueGrants()).resolves.toEqual([{ grant_id: 3 }]);

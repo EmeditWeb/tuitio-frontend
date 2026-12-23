@@ -48,6 +48,33 @@ export interface TuitioRegistry {
     name: string;
     country: string;
   }) => Promise<contract.AssembledTransaction<void>>;
+  /// Admin only: promote a pending (or suspended) institution to verified.
+  verify: (args: {
+    institution: string;
+  }) => Promise<contract.AssembledTransaction<void>>;
+  /// Admin only: suspend a verified institution, blocking new grants.
+  suspend: (args: {
+    institution: string;
+  }) => Promise<contract.AssembledTransaction<void>>;
+  /// Read-only: the address the registry names as its admin, simulated from
+  /// the contract rather than read from configuration.
+  admin: () => Promise<
+    contract.AssembledTransaction<contract.Result<string> | string>
+  >;
+}
+
+/// Unwraps a stellar-sdk `contract.Result` when a contract call returns one,
+/// or passes the value through unchanged when it is already the success type.
+export function unwrapContractValue<T>(value: T | contract.Result<T>): T {
+  if (
+    typeof value === "object" &&
+    value !== null &&
+    "unwrap" in value &&
+    typeof (value as { unwrap?: unknown }).unwrap === "function"
+  ) {
+    return (value as { unwrap: () => T }).unwrap();
+  }
+  return value as T;
 }
 
 type SignFn = (

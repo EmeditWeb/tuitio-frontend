@@ -30,11 +30,14 @@ through the Soroban contracts via a Freighter wallet.
 - **Institution dashboard** — role-aware view for a registered school: what it
   is owed, which terms it can attest right now, and one-click attestation.
   Tells an unregistered wallet plainly that it is not in the registry.
-- **Dispute resolution** — for whoever the escrow contract names as admin:
-  every disputed term with the context to judge it, and a confirmation step
-  before paying the institution or refunding the sponsor. The admin address is
-  read from the contract, so the UI cannot disagree with what the contract
-  will accept.
+- **Dispute resolution and registry admin** — for whoever the escrow contract
+  names as admin: every disputed term with the context to judge it, and a
+  confirmation step before paying the institution or refunding the sponsor.
+  The same `/admin` page also carries the registry admin panel (visible only
+  to the wallet the registry contract names as admin) to verify pending
+  institutions and suspend verified ones. Both admin addresses are read from
+  their contracts, so the UI cannot disagree with what the contract will
+  accept.
 - **Institutions** — registered schools with verification status.
 - **Fund a grant** — the sponsor flow: pick a verified institution, name the
   student, set per-term amount and term count; the full commitment transfers
@@ -89,6 +92,35 @@ changes.
 
 The app ships a web manifest and icon set, so it can be installed as a
 standalone app from a Chromium-based browser.
+
+The dashboard also shows a small "figures may be out of date" banner when
+`GET /api/indexer` reports the indexer behind by more than
+`NEXT_PUBLIC_INDEXER_LAG_LEDGERS` ledgers (default 20), or a skipped history
+gap that has not been reconciled. It renders nothing while healthy and hides
+itself if the endpoint is unavailable.
+
+### End-to-end smoke test
+
+The Playwright suite in `e2e/` protects the demo flow against a local devstack
+backend and the Next.js dev server: it checks the dashboard stats and both demo
+grants, a grant detail with released and pending terms, and the verified demo
+school on the institutions page.
+
+```bash
+# 1. In tuitio-backend, start the devstack backfilling from before the demo
+#    grant events (0 starts at the chain tip and would miss them).
+START_LEDGER=<ledger-before-demo-grants> go run ./cmd/devstack
+
+# 2. In tuitio-frontend, install the browser once and run the suite.
+pnpm exec playwright install chromium
+E2E_API_URL=http://localhost:8080 pnpm test:e2e
+```
+
+`playwright.config.ts` starts the Next.js dev server itself; set
+`E2E_BASE_URL` if you want to run against an already-running frontend. In CI,
+the `e2e` job in `.github/workflows/ci.yml` runs headless on `workflow_dispatch`
+or a PR labelled `e2e`, when the repository variable `E2E_START_LEDGER` is set.
+It is informational and is not a required check for unrelated PRs.
 
 ## Deployment
 
