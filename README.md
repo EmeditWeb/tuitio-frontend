@@ -54,6 +54,11 @@ admin. With no wallet connected every link is shown. On small screens the links
 collapse into a menu button. A sponsor with a term ready to release sees a
 notice on the dashboard and on **My grants**.
 
+A floating **quick actions** toolbar on every page links to what the connected
+wallet can do: create a grant (sponsors), attest a term (institutions), view
+disputes (the escrow admin) and sweep due terms (anyone). On small screens it
+collapses behind a single button.
+
 Writes go through the stellar-sdk contract `Client` with Freighter as the
 signer; reads come from the [`tuitio-backend`](https://github.com/tetedu/tuitio-backend) REST API.
 
@@ -138,6 +143,19 @@ flow (with a mocked escrow client), the `/api/[...path]` proxy route, the PWA
 manifest, and markup snapshots for every page-level component in default,
 loading, error and empty states. Update the page snapshots with
 `pnpm test -- -u` after intended UI changes.
+
+### Accessibility
+
+```bash
+pnpm test:a11y
+```
+
+Scans every page with [axe-core](https://github.com/dequelabs/axe-core) against
+the WCAG 2.x A/AA rules, with and without a connected wallet. Critical
+violations fail the build; milder ones are printed as warnings. A new
+`page.tsx` must be added to `app/a11y.test.tsx` or the suite fails. The scan
+runs in jsdom, which has no layout, so colour contrast still needs a manual
+check.
 
 The app ships a web manifest and icon set, so it can be installed as a
 standalone app from a Chromium-based browser.
