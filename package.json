@@ -14,6 +14,7 @@
     "bundle:check": "node scripts/bundle-size.mjs",
     "bundle:update": "node scripts/bundle-size.mjs --update-history bundle-size/history.json",
     "test:memory": "playwright test e2e/memory.spec.ts",
+    "test:e2e": "playwright test",
     "check-env": "node scripts/check-env.mjs",
     "verify:cache": "node scripts/verify-cache-headers.mjs"
   },
@@ -34,6 +35,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@playwright/test": "^1.49.0",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
     "jsdom": "^31.3.0",
