@@ -18,6 +18,7 @@ import { formatDuration, shortAddress, TERM_STATUS_LABEL, formatAmount } from "@
 import { computePortfolioAnalytics } from "@/lib/portfolio";
 import { GrantListSkeleton } from "./Skeleton";
 import { t } from "@/lib/i18n";
+import Link from "next/link";
 
 /**
  * Sponsor portfolio with totals, open claims, search, and dispute countdowns.
@@ -160,9 +161,17 @@ export function SponsorPortfolio() {
   return (
     <div className="space-y-6">
       <section aria-labelledby="portfolio-summary" className="space-y-3">
-        <h2 id="portfolio-summary" className="sr-only">
-          Portfolio summary
-        </h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="portfolio-summary" className="sr-only">
+            Portfolio summary
+          </h2>
+          <Link
+            href="/sponsor/calculator"
+            className="ml-auto rounded-md border border-neutral-700 bg-neutral-800 px-3 py-2 text-xs font-medium text-neutral-200 transition hover:bg-neutral-700"
+          >
+            Escrow Calculator
+          </Link>
+        </div>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat
             label="Total funded"

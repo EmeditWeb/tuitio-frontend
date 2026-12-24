@@ -120,6 +120,15 @@ import InstitutionPage from "./institution/page";
 import Institutions from "./institutions/page";
 import PortfolioPage from "./portfolio/page";
 import SponsorPage from "./sponsor/page";
+import CalculatorPage from "./sponsor/calculator/page";
+import TermDetail from "./grants/[id]/terms/[index]/page";
+import AnalyticsPage from "./analytics/page";
+import HelpPage from "./help/page";
+import InstitutionGuide from "./help/institutions/page";
+import SponsorGuide from "./help/sponsors/page";
+import InstitutionOnboard from "./institution/onboard/page";
+import InstitutionProfile from "./institutions/[address]/page";
+import SettlePage from "./settle/page";
 import OfflinePage from "./offline/page";
 import NotFound from "./not-found";
 import RouteError from "./error";
@@ -135,7 +144,31 @@ const always = (text: string) => ({ disconnected: text, connected: text });
 
 // Keyed by path under app/. A new page.tsx must be added here.
 const PAGES: Record<string, Scan> = {
-  "page.tsx": { page: Dashboard, ready: always("Ready to settle") },
+  "(dashboard)/page.tsx": { page: Dashboard, ready: always("Ready to settle") },
+  "analytics/page.tsx": { page: AnalyticsPage, ready: always("Analytics") },
+  "help/page.tsx": { page: HelpPage, ready: always("Help centre") },
+  "help/institutions/page.tsx": { page: InstitutionGuide, ready: always("Institution guide") },
+  "help/sponsors/page.tsx": { page: SponsorGuide, ready: always("Sponsor guide") },
+  "institution/onboard/page.tsx": {
+    page: InstitutionOnboard,
+    ready: always("Register your institution"),
+  },
+  "institutions/[address]/page.tsx": {
+    page: () => InstitutionProfile({ params: Promise.resolve({ address: ME }) }),
+    ready: always("Example University"),
+  },
+  "settle/page.tsx": {
+    page: () => SettlePage({ searchParams: Promise.resolve({}) }),
+    ready: always("Ready to settle"),
+  },
+  "sponsor/calculator/page.tsx": {
+    page: CalculatorPage,
+    ready: always("Escrow Calculator & Estimator"),
+  },
+  "grants/[id]/terms/[index]/page.tsx": {
+    page: () => TermDetail({ params: Promise.resolve({ id: "7", index: "0" }) }),
+    ready: always("Grant #7"),
+  },
   "admin/page.tsx": {
     page: AdminPage,
     ready: { disconnected: "Connect the escrow admin", connected: "Pay the institution" },

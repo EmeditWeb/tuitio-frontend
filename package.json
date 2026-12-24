@@ -23,6 +23,7 @@
     "@sentry/nextjs": "^11.29.0",
     "@stellar/freighter-api": "^6.0.1",
     "@stellar/stellar-sdk": "^17.0.1",
+    "jspdf": "^4.2.1",
     "next": "16.5.3",
     "react": "19.2.8",
     "react-dom": "19.2.8"
