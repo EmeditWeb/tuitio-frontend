@@ -8,6 +8,7 @@ import { fallbackTokenMetadata, getTokenMetadata } from "@/lib/token";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { TermsTimeline } from "@/components/TermsTimeline";
 import { GrantActions } from "@/components/GrantActions";
+import { GrantMessages } from "@/components/GrantMessages";
 import { t } from "@/lib/i18n";
 import { GrantProgress } from "@/components/GrantProgress";
 import { CopyButton } from "@/components/CopyButton";
@@ -154,7 +155,10 @@ export default async function GrantDetail({ params }: Props) {
 
       <section className="space-y-3">
         <h2 className="text-lg font-medium">{t("grant.terms")}</h2>
-        <TermsTimeline terms={terms} />
+        <TermsTimeline
+          terms={terms}
+          currentTerm={grant.status === "active" ? grant.next_term : undefined}
+        />
       </section>
 
       <section className="space-y-3">
@@ -193,6 +197,11 @@ export default async function GrantDetail({ params }: Props) {
       <section className="space-y-3">
         <h2 className="text-lg font-medium">{t("detail.actions")}</h2>
         <GrantActions grant={grant} terms={terms} />
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-medium">Messages</h2>
+        <GrantMessages grant={grant} />
       </section>
     </div>
   );
