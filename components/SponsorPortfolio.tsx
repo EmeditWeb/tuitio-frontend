@@ -12,7 +12,7 @@ import { grantMatches } from "@/lib/search";
 import { fallbackTokenMetadata, formatTokenTotals } from "@/lib/token";
 import { GrantListSkeleton } from "./Skeleton";
 import { t } from "@/lib/i18n";
-import { shortAddress, TERM_STATUS_LABEL } from "@/lib/format";
+import { shortAddress, TERM_STATUS_LABEL, formatAmount } from "@/lib/format";
 
 /**
  * Sponsor portfolio with totals, open claims, search, and dispute countdowns.
@@ -60,7 +60,7 @@ export function SponsorPortfolio() {
 
   const committedItems = rows.map((r) => ({
     token: r.grant.token,
-    amount: r.grant.term_amount * r.grant.terms_total,
+    amount: BigInt(r.grant.term_amount) * BigInt(r.grant.terms_total),
   }));
   const escrowedItems = rows.map((r) => ({
     token: r.grant.token,
@@ -81,8 +81,6 @@ export function SponsorPortfolio() {
     const terms = row.terms;
     const token = metadataByToken.get(grant.token) ?? fallbackTokenMetadata();
     const decimals = token.decimals ?? 7;
-    const formatAmount = (raw: number) =>
-      `${(raw / Math.pow(10, decimals)).toFixed(decimals)} ${token.symbol ?? "XLM"}`;
 
     // Find the current term (next_term) and its status.
     const currentTerm = terms[grant.next_term];
@@ -106,7 +104,7 @@ export function SponsorPortfolio() {
       grant.grant_id,
       shortAddress(grant.beneficiary, 8),
       shortAddress(grant.institution, 8),
-      formatAmount(grant.term_amount),
+      formatAmount(grant.term_amount, decimals, token.symbol ?? "XLM"),
       status,
       attestedAt,
       windowCloses,

@@ -19,12 +19,12 @@ const grant: Grant = {
   beneficiary: "GSTUDENT",
   institution: "GSCHOOL",
   token: "CTOKEN",
-  term_amount: 1,
+  term_amount: "1",
   terms_total: 2,
   next_term: 0,
   status: "active",
   created_at: 0,
-  locked_amount: 2,
+  locked_amount: "2",
 };
 const message = (id: number, sender: string, body: string) => ({
   id,

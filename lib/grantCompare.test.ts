@@ -8,18 +8,18 @@ const grant = (over: Partial<Grant> = {}): Grant => ({
   beneficiary: "GSTUDENT",
   institution: "GINSTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
   token: "CTOKENAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-  term_amount: 500,
+  term_amount: "500",
   terms_total: 4,
   next_term: 1,
   status: "active",
   created_at: 0,
-  locked_amount: 1500,
+  locked_amount: "1500",
   ...over,
 });
 
 describe("compareRows", () => {
   it("marks only the rows whose values differ", () => {
-    const rows = compareRows([grant(), grant({ grant_id: 2, status: "completed", next_term: 4, locked_amount: 0 })]);
+    const rows = compareRows([grant(), grant({ grant_id: 2, status: "completed", next_term: 4, locked_amount: "0" })]);
     const differs = Object.fromEntries(rows.map((r) => [r.key, r.differs]));
     expect(differs).toMatchObject({ status: true, progress: true, locked_amount: true, term_amount: false, sponsor: false });
   });

@@ -77,7 +77,7 @@ export function TokenAmount({
   metadata,
   className,
 }: {
-  amount: number;
+  amount: number | bigint | string;
   metadata: Pick<TokenMetadata, "symbol" | "decimals">;
   className?: string;
 }) {

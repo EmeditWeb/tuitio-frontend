@@ -30,7 +30,7 @@ function dueTerms(ids: number[]) {
     term_index: 0,
     release_after: 1_760_000_000,
     institution: "GSCHOOL",
-    term_amount: 10_000_000,
+    term_amount: "10000000",
     token: "CTOKEN",
   }));
 }

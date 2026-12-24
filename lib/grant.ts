@@ -34,12 +34,12 @@ export interface GrantProgress {
 export function grantProgress(
   grant: Pick<Grant, "term_amount" | "terms_total" | "next_term" | "locked_amount">,
 ): GrantProgress {
-  const termAmount = Math.max(0, grant.term_amount);
+  const termAmount = Math.max(0, Number(grant.term_amount) || 0);
   const termsTotal = Math.max(0, grant.terms_total);
   const termsSettled = Math.min(Math.max(0, grant.next_term), termsTotal);
 
   const released = termAmount * termsSettled;
-  const locked = Math.max(0, grant.locked_amount);
+  const locked = Math.max(0, Number(grant.locked_amount) || 0);
   const accounted = released + locked;
 
   const releasedRatio = accounted > 0 ? Math.min(1, released / accounted) : 0;

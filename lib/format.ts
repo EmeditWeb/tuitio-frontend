@@ -7,9 +7,42 @@ export function shortAddress(address: string, size = 4): string {
 }
 
 // Contract amounts are integers in the token's smallest unit.
-export function formatAmount(amount: number, decimals: number, symbol: string): string {
-  const value = amount / 10 ** decimals;
-  return `${value.toLocaleString(undefined, { maximumFractionDigits: decimals })} ${symbol}`;
+function stripTrailingZeros(s: string): string {
+  const cleaned = s.replace(/0+$/, "");
+  // Return empty string when all digits were zero (no fractional part).
+  return cleaned.length > 0 ? cleaned : "";
+}
+
+/// Format a smallest-unit amount, without passing through JavaScript `number`
+/// to avoid IEEE-754 precision loss for values above Number.MAX_SAFE_INTEGER.
+/// Accepts string, number, or bigint; always converts to string internally.
+export function formatAmount(
+  amount: string | number | bigint,
+  decimals: number,
+  symbol: string,
+): string {
+  const s = String(amount);
+
+  if (decimals === 0) {
+    return `${s} ${symbol}`;
+  }
+
+  let wholePart: string;
+  let fractionalPart: string;
+
+  if (s.length <= decimals) {
+    fractionalPart = s.padStart(decimals, "0");
+    wholePart = "0";
+  } else {
+    wholePart = s.slice(0, s.length - decimals) || "0";
+    fractionalPart = s.slice(s.length - decimals);
+  }
+
+  const fractional = stripTrailingZeros(fractionalPart);
+  if (fractional === "") {
+    return `${wholePart} ${symbol}`;
+  }
+  return `${wholePart}.${fractional} ${symbol}`;
 }
 
 export function formatTimestamp(seconds: number): string {

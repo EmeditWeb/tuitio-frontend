@@ -61,8 +61,8 @@ export default async function GrantDetail({ params }: Props) {
     api.activity(20).catch(() => []),
   ]);
 
-  const total = grant.term_amount * grant.terms_total;
-  const released = grant.term_amount * grant.next_term;
+  const total = BigInt(grant.term_amount) * BigInt(grant.terms_total);
+  const released = BigInt(grant.term_amount) * BigInt(grant.next_term);
 
   // Filter activity to this grant via payload.grant_id
   const grantActivityEvents = grantActivity.filter(

@@ -24,7 +24,7 @@ function dueTerm(overrides: Partial<DueTerm>): DueTerm {
     term_index: 0,
     release_after: 1_700_000_000,
     institution: "GINSTITUTIONAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWXYZ",
-    term_amount: 250_000_000,
+    term_amount: "250000000",
     token: "CTOKEN",
     ...overrides,
   };
@@ -53,7 +53,7 @@ describe("SettlementQueue", () => {
       await SettlementQueue({
         due: [
           dueTerm({ grant_id: 4 }),
-          dueTerm({ grant_id: 9, term_index: 2, token: "CUSDC", term_amount: 75_000_000 }),
+          dueTerm({ grant_id: 9, term_index: 2, token: "CUSDC", term_amount: "75000000" }),
         ],
       }),
     );

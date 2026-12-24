@@ -20,12 +20,12 @@ function grant(id: number): Grant {
     beneficiary: "G_BEN",
     institution: "G_INST",
     token: "G_TOKEN",
-    term_amount: 1,
+    term_amount: "1",
     terms_total: 1,
     next_term: 0,
     status: "active",
     created_at: 0,
-    locked_amount: 1,
+    locked_amount: "1",
   };
 }
 

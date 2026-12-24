@@ -19,12 +19,12 @@ const grant: Grant = {
   beneficiary: "GBENEFICIARY",
   institution: "GINSTITUTION",
   token: "CTOKEN",
-  term_amount: 500_000_000,
+  term_amount: "500000000",
   terms_total: 3,
   next_term: 1,
   status: "active",
   created_at: 0,
-  locked_amount: 1_000_000_000,
+  locked_amount: "1000000000",
 };
 
 // GrantRow is an async Server Component: await it, then render what it returns.
