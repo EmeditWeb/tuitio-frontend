@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { probeBackend } from "@/lib/health";
+import { t } from "@/lib/i18n";
+import { useOnlineStatus } from "@/lib/useOnlineStatus";
 
 const POLL_MS = 5000;
 
@@ -17,12 +19,20 @@ const POLL_MS = 5000;
  * then calls router.refresh() once to re-run the server render and swap the
  * empty state for real data in place.
  */
+/**
+ * Shows a status banner while the backend is unreachable and polls
+ * `/api/stats` until it recovers, then refreshes server components once.
+ *
+ * @remarks Banner uses `role="status"` and `aria-live="polite"`.
+ */
 export function BackendStatus() {
   const router = useRouter();
+  const online = useOnlineStatus();
   const [unreachable, setUnreachable] = useState(false);
   const wasUnreachable = useRef(false);
 
   useEffect(() => {
+    if (!online) return;
     let active = true;
     let timer: ReturnType<typeof setTimeout>;
 
@@ -49,9 +59,9 @@ export function BackendStatus() {
       active = false;
       clearTimeout(timer);
     };
-  }, [router]);
+  }, [router, online]);
 
-  if (!unreachable) return null;
+  if (!online || !unreachable) return null;
 
   return (
     <div
@@ -59,8 +69,7 @@ export function BackendStatus() {
       aria-live="polite"
       className="border-b border-amber-500/30 bg-amber-500/10 px-6 py-2 text-center text-sm text-amber-200"
     >
-      The demo backend is waking up — it sleeps when idle on the free tier.
-      Live data will appear here automatically in a few seconds.
+      {t("backend.waking")}
     </div>
   );
 }

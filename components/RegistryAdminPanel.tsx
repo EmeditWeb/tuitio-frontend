@@ -171,7 +171,7 @@ export function RegistryAdminPanel() {
                 <button
                   onClick={() => act(i, "verify", "verified")}
                   disabled={pending !== null}
-                  className="rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-emerald-500 disabled:opacity-40"
+                  className="rounded-md bg-emerald-700 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-emerald-800 disabled:opacity-40"
                 >
                   {pending === i.address ? "Confirm in Freighter…" : "Verify"}
                 </button>
@@ -215,7 +215,7 @@ export function RegistryAdminPanel() {
                       <button
                         onClick={() => act(i, "suspend", "suspended")}
                         disabled={pending !== null}
-                        className="rounded-md bg-red-600 px-3 py-1.5 font-medium text-white transition hover:bg-red-500 disabled:opacity-40"
+                        className="rounded-md bg-red-700 px-3 py-1.5 font-medium text-white transition hover:bg-red-800 disabled:opacity-40"
                       >
                         {pending === i.address ? "Confirm in Freighter…" : "Yes, suspend"}
                       </button>

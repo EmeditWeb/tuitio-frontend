@@ -1,9 +1,9 @@
 "use client";
 
 // Contract bindings for the two deployed Tuitio contracts, using the
-// stellar-sdk contract Client with Freighter as the signer.
+// stellar-sdk contract Client with the connected wallet as the signer.
 
-import { contract } from "@stellar/stellar-sdk";
+import type { contract } from "@stellar/stellar-sdk";
 import { env } from "./env";
 
 export interface TuitioEscrow {
@@ -61,6 +61,10 @@ export interface TuitioRegistry {
   admin: () => Promise<
     contract.AssembledTransaction<contract.Result<string> | string>
   >;
+  update_payout: (args: {
+    institution: string;
+    new_payout: string;
+  }) => Promise<contract.AssembledTransaction<void>>;
 }
 
 /// Unwraps a stellar-sdk `contract.Result` when a contract call returns one,
@@ -82,8 +86,15 @@ type SignFn = (
   opts?: { networkPassphrase?: string; address?: string },
 ) => Promise<{ signedTxXdr: string; signerAddress: string; error?: unknown }>;
 
+// stellar-sdk is by far the heaviest dependency, so it is fetched when the
+// first contract client is built, not when a page that might need one loads.
+async function loadContractSdk() {
+  return (await import("@stellar/stellar-sdk")).contract;
+}
+
 export async function escrowClient(publicKey: string, signTransaction: SignFn) {
-  return contract.Client.from<TuitioEscrow>({
+  const { Client } = await loadContractSdk();
+  return Client.from<TuitioEscrow>({
     contractId: env.escrowContract,
     rpcUrl: env.rpcUrl,
     networkPassphrase: env.networkPassphrase,
@@ -93,7 +104,8 @@ export async function escrowClient(publicKey: string, signTransaction: SignFn) {
 }
 
 export async function registryClient(publicKey: string, signTransaction: SignFn) {
-  return contract.Client.from<TuitioRegistry>({
+  const { Client } = await loadContractSdk();
+  return Client.from<TuitioRegistry>({
     contractId: env.registryContract,
     rpcUrl: env.rpcUrl,
     networkPassphrase: env.networkPassphrase,
